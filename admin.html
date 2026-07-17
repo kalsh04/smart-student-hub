@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - StudentHub</title>
     
+    <!-- Theme Initialization Script -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+    
     <!-- CSS Design System -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
@@ -23,7 +33,7 @@
         
         <!-- Page Title Header -->
         <div class="mb-5">
-            <h1 style="font-family: var(--font-heading);">🛡️ Admin Panel</h1>
+            <h1 style="font-family: var(--font-heading);">Admin Panel</h1>
             <p style="color: var(--text-secondary);">Manage users, departments, and moderate posted study worksheets.</p>
         </div>
 
@@ -32,9 +42,9 @@
             
             <!-- Tabs Navigation -->
             <div class="tabs" style="margin-bottom: var(--space-lg);">
-                <div class="tab active" id="tab-users">👤 Users Management</div>
-                <div class="tab" id="tab-depts">🏛️ Departments</div>
-                <div class="tab" id="tab-resources">📄 Resources</div>
+                <div class="tab active" id="tab-users">Users Management</div>
+                <div class="tab" id="tab-depts">Departments</div>
+                <div class="tab" id="tab-resources">Resources</div>
             </div>
 
             <!-- Dynamic Table Wrapper -->
@@ -48,14 +58,15 @@
     <footer></footer>
 
     <!-- Shared Utilities -->
-    <script src="js/config.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/components.js"></script>
-    <script src="js/router.js"></script>
+    <script src="js/config.js?v=200"></script>
+    <script src="js/utils.js?v=200"></script>
+    <script src="js/api.js?v=200"></script>
+    <script src="js/components.js?v=200"></script>
+    <script src="js/router.js?v=200"></script>
 
     <!-- Page Specific Script -->
-    <script src="js/admin.js"></script>
+    <script src="js/admin.js?v=200"></script>
 
 </body>
 </html>
+

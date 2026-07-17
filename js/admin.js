@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <span style="font-size: var(--text-xs); color: var(--text-tertiary);">Logged In</span>
                         ` : `
                             <button class="btn ${u.is_banned ? 'btn-secondary' : 'btn-danger'} btn-sm ban-toggle-btn" data-id="${u.id}">
-                                ${u.is_banned ? '🟢 Unban' : '🚫 Ban'}
+                                ${u.is_banned ? 'Unban' : 'Ban'}
                             </button>
                         `}
                     </td>
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <td>${formatDate(d.created_at)}</td>
                     <td class="admin-actions-cell">
                         <button class="btn btn-danger btn-sm delete-dept-btn" data-id="${d.id}">
-                            🗑️ Delete
+                            Delete
                         </button>
                     </td>
                 </tr>
@@ -285,11 +285,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Create download/open button based on resource type
             let actionButton = '';
             if (r.resource_type === 'pdf' && r.file_path) {
-                actionButton = `<a href="${r.file_path}" download class="btn btn-primary btn-xs" target="_blank">📥 Download</a>`;
+                actionButton = `<a href="${r.file_path}" download class="btn btn-primary btn-xs" target="_blank">Download</a>`;
             } else if (r.resource_type === 'link' && r.external_link) {
-                actionButton = `<a href="${r.external_link}" target="_blank" class="btn btn-primary btn-xs">🔗 Open</a>`;
+                actionButton = `<a href="${r.external_link}" target="_blank" class="btn btn-primary btn-xs">Open</a>`;
             } else if (r.resource_type === 'note') {
-                actionButton = `<span class="badge badge-info">📝 Note</span>`;
+                actionButton = `<span class="badge badge-info">Note</span>`;
             }
             
             html += `
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <td>${formatDate(r.created_at)}</td>
                     <td class="admin-actions-cell">
                         <button class="btn btn-danger btn-sm delete-res-btn" data-id="${r.id}">
-                            🗑️ Delete
+                            Delete
                         </button>
                     </td>
                 </tr>

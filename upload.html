@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Upload Academic Resource - StudentHub</title>
     
+    <!-- Theme Initialization Script -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+    
     <!-- CSS Design System -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
@@ -219,14 +229,15 @@
     <footer></footer>
 
     <!-- Shared Utilities -->
-    <script src="js/config.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/components.js"></script>
-    <script src="js/router.js"></script>
+    <script src="js/config.js?v=200"></script>
+    <script src="js/utils.js?v=200"></script>
+    <script src="js/api.js?v=200"></script>
+    <script src="js/components.js?v=200"></script>
+    <script src="js/router.js?v=200"></script>
     
     <!-- Wizard Upload Logic -->
-    <script src="js/upload.js"></script>
+    <script src="js/upload.js?v=200"></script>
 
 </body>
 </html>
+

@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resource Viewer - StudentHub</title>
     
+    <!-- Theme Initialization Script -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+    
     <!-- CSS Design System -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
@@ -54,7 +64,7 @@
                 <!-- Comments Section -->
                 <div class="comments-section">
                     <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-lg); font-family: var(--font-heading);">
-                        💬 Discussion (<span id="comments-count">0</span>)
+                        Discussion (<span id="comments-count">0</span>)
                     </h2>
                     
                     <div class="comments-list" id="comments-list-container">
@@ -99,10 +109,10 @@
                 <!-- Social Actions -->
                 <div class="social-actions-row">
                     <button class="btn btn-secondary btn-like" id="like-btn">
-                        <span>❤️</span> Like
+                        <span></span> Like
                     </button>
                     <button class="btn btn-secondary btn-bookmark" id="bookmark-btn">
-                        <span>🔖</span> Save
+                        <span></span> Save
                     </button>
                 </div>
 
@@ -125,17 +135,18 @@
     <footer></footer>
 
     <!-- Shared Utilities -->
-    <script src="js/config.js?v=1.1"></script>
-    <script src="js/utils.js?v=1.1"></script>
-    <script src="js/api.js?v=1.1"></script>
-    <script src="js/components.js?v=1.1"></script>
-    <script src="js/router.js?v=1.1"></script>
+    <script src="js/config.js?v=200"></script>
+    <script src="js/utils.js?v=200"></script>
+    <script src="js/api.js?v=200"></script>
+    <script src="js/components.js?v=200"></script>
+    <script src="js/router.js?v=200"></script>
     
     <!-- PDF.js Library for Custom PDF Viewer -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     
     <!-- Resource Viewer Logic -->
-    <script src="js/resource.js?v=1.2"></script>
+    <script src="js/resource.js?v=200"></script>
 
 </body>
 </html>
+

@@ -431,7 +431,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
         selectedFile = file;
-        dropzoneText.innerHTML = `📄 <strong>${escapeHtml(file.name)}</strong> (${formatFileSize(file.size)}) selected`;
+        dropzoneText.innerHTML = ` <strong>${escapeHtml(file.name)}</strong> (${formatFileSize(file.size)}) selected`;
         dropzone.style.borderColor = 'var(--accent-secondary)';
     }
 

@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Search Resources - StudentHub</title>
     
+    <!-- Theme Initialization Script -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+    
     <!-- CSS Design System -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
@@ -25,7 +35,7 @@
         <div class="mb-5" style="max-width: 600px; margin: 0 auto var(--space-2xl) auto;">
             <h1 class="text-center mb-3" style="font-family: var(--font-heading);">Search Materials</h1>
             <div class="search-container">
-                <button class="search-icon-btn">🔍</button>
+                <button class="search-icon-btn"></button>
                 <input type="text" id="global-search-input" class="search-input" placeholder="Search by name, course, or description..." autocomplete="off">
                 <div class="search-dropdown" id="global-search-dropdown"></div>
             </div>
@@ -42,15 +52,15 @@
                     <div class="filter-section-title">Material Type</div>
                     <label class="filter-option">
                         <input type="checkbox" name="type" value="pdf" checked>
-                        📁 PDFs
+                        PDFs
                     </label>
                     <label class="filter-option">
                         <input type="checkbox" name="type" value="link" checked>
-                        🔗 Links
+                        Links
                     </label>
                     <label class="filter-option">
                         <input type="checkbox" name="type" value="text" checked>
-                        📝 Text Notes
+                        Text Notes
                     </label>
                 </div>
 
@@ -102,14 +112,14 @@
     <footer></footer>
 
     <!-- Shared Utilities -->
-    <script src="js/config.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/components.js"></script>
-    <script src="js/router.js"></script>
+    <script src="js/config.js?v=200"></script>
+    <script src="js/utils.js?v=200"></script>
+    <script src="js/api.js?v=200"></script>
+    <script src="js/components.js?v=200"></script>
+    <script src="js/router.js?v=200"></script>
 
     <!-- Page Specific Script -->
-    <script src="js/search.js"></script>
+    <script src="js/search.js?v=200"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const resultsContainer = document.getElementById('search-results-container');
@@ -173,7 +183,7 @@
 
                 if (filtered.length === 0) {
                     renderEmptyState(resultsContainer, {
-                        icon: '🔍',
+                        icon: '',
                         title: 'No Matching Resources',
                         message: 'Try adjusting your filters or search keywords.'
                     });
@@ -189,11 +199,11 @@
                     // Create download button based on resource type
                     let actionButton = '';
                     if (res.resource_type === 'pdf' && res.file_path) {
-                        actionButton = `<a href="${res.file_path}" download class="btn btn-primary btn-sm" style="margin-top: var(--space-md); display: inline-block;">📥 Download PDF</a>`;
+                        actionButton = `<a href="api/resources/download.php?id=${res.id}" class="btn btn-primary btn-sm" style="margin-top: var(--space-md); display: inline-block;" onclick="event.stopPropagation()">Download PDF</a>`;
                     } else if (res.resource_type === 'link' && res.external_link) {
-                        actionButton = `<a href="${res.external_link}" target="_blank" class="btn btn-primary btn-sm" style="margin-top: var(--space-md); display: inline-block;">🔗 Open Link</a>`;
+                        actionButton = `<a href="${res.external_link}" target="_blank" class="btn btn-primary btn-sm" style="margin-top: var(--space-md); display: inline-block;" onclick="event.stopPropagation()">Open Link</a>`;
                     } else if (res.resource_type === 'text' || res.resource_type === 'note') {
-                        actionButton = `<span class="badge badge-info" style="margin-top: var(--space-md); display: inline-block;">📝 View Note</span>`;
+                        actionButton = `<span class="badge badge-info" style="margin-top: var(--space-md); display: inline-block;">View Note</span>`;
                     }
                     
                     const coverStyle = res.cover_image 
@@ -201,10 +211,13 @@
                         : `background: ${generateGradient(res.gradient_seed || res.title)};`;
                     
                     html += `
-                        <div class="card">
-                            <div class="card-cover" style="${coverStyle}">
+                        <div onclick="window.location.href='resource.html?id=${res.id}'" class="card">
+                            <div class="card-cover" style="${coverStyle}" id="cover-${res.id}">
                                 <span class="badge badge-secondary card-badge">${escapeHtml(typeBadge)}</span>
-                                <span class="badge badge-warning card-badge">${escapeHtml(examBadge)}</span>
+                                <span class="badge badge-warning card-badge" style="right: var(--space-xs);">${escapeHtml(examBadge)}</span>
+                                <div class="cover-icon-overlay">
+                                    ${res.resource_type === 'pdf' ? '' : (res.resource_type === 'link' ? '' : '')}
+                                </div>
                             </div>
                             <div class="card-body">
                                 <h3 class="card-title">${escapeHtml(res.title)}</h3>
@@ -213,8 +226,8 @@
                             </div>
                             <div class="card-footer">
                                 <div style="display: flex; gap: var(--space-md); font-size: var(--text-xs); color: var(--text-secondary);">
-                                    <span>❤️ ${res.like_count || 0}</span>
-                                    <span>👁️ ${res.view_count || 0}</span>
+                                    <span> ${res.like_count || 0}</span>
+                                    <span> ${res.view_count || 0}</span>
                                 </div>
                             </div>
                         </div>
@@ -222,6 +235,16 @@
                 });
                 html += '</div>';
                 resultsContainer.innerHTML = html;
+
+                // Render PDF thumbnails dynamically
+                filtered.forEach(res => {
+                    if (res.resource_type === 'pdf' && res.file_path) {
+                        const coverEl = document.getElementById(`cover-${res.id}`);
+                        if (coverEl) {
+                            renderPdfThumbnail(res.file_path, coverEl);
+                        }
+                    }
+                });
             }
 
             // Bind filters change
@@ -246,3 +269,4 @@
     </script>
 </body>
 </html>
+

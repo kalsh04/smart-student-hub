@@ -127,29 +127,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     const itemDiv = document.createElement('div');
                     itemDiv.className = 'search-dropdown-item';
                     
-                    let icon = '🏛️';
+                    let icon = '';
                     let action = () => { window.location.href = `department.html?id=${item.id}`; };
                     let sub = '';
 
                     if (type === 'course') {
-                        icon = '📚';
+                        icon = '';
                         action = () => { window.location.href = `course.html?id=${item.id}`; };
                         sub = item.parent ? `in ${item.parent}` : '';
                     } else if (type === 'resource') {
-                        icon = '📄';
+                        icon = '';
                         sub = item.parent ? `[${item.parent.toUpperCase()}]` : '';
-                        
-                        // Handle resource download/open action
-                        if (item.resource_type === 'pdf' && item.file_path) {
-                            action = () => {
-                                const link = document.createElement('a');
-                                link.href = item.file_path;
-                                link.download = item.name;
-                                link.click();
-                            };
-                        } else if (item.resource_type === 'link' && item.external_link) {
-                            action = () => { window.open(item.external_link, '_blank'); };
-                        }
+                        action = () => { window.location.href = `resource.html?id=${item.id}`; };
                     }
 
                     itemDiv.innerHTML = `
